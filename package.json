@@ -1,0 +1,22 @@
+{
+  "name": "healthcare-platform",
+  "version": "1.0.0",
+  "description": "Blockchain-enabled MERN Healthcare Platform",
+  "scripts": {
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../blockchain && npm install && cd ../ai-service && pip install -r requirements.txt",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:ai\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:ai": "cd ai-service && python main.py",
+    "deploy-contracts": "cd blockchain && npx hardhat run scripts/deploy.js --network localhost",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["healthcare", "blockchain", "mern", "ai", "emergency"],
+  "author": "Healthcare Platform Team",
+  "license": "MIT"
+}
